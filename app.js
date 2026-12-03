@@ -1,0 +1,45 @@
+const games = [
+  {title:"Neon Velocity",category:"Action",genre:"Racing",rating:"4.9",cover:"cover-neon"},
+  {title:"Prism Protocol",category:"Puzzle",genre:"Logic",rating:"4.8",cover:"cover-prism"},
+  {title:"Orbit Breaker",category:"Arcade",genre:"Space",rating:"4.7",cover:"cover-orbit"},
+  {title:"Kingdom Tactics",category:"Strategy",genre:"Tactical",rating:"4.9",cover:"cover-kingdom"}
+];
+const navLabels={home:"Home",discover:"Discover",library:"My library",community:"Community",tournaments:"Tournaments",profile:"Player profile",developers:"For developers",premium:"HD Premium"};
+const descriptions={
+ discover:"Explore different worlds, genres and experiences. Your next favourite is waiting.",
+ library:"Keep your favourite games close and jump back in whenever you're ready.",
+ community:"Find your people, build your squad and make every session memorable.",
+ tournaments:"A place for friendly rivalry, big moments and unforgettable wins.",
+ profile:"Your player identity starts here. Build your profile and track your journey.",
+ developers:"Create games? We'd love to help you bring your work to the HD community.",
+ premium:"More ways to play. Discover the benefits planned for HD Premium."
+};
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+let activeCategory="All";
+let savedGames=new Set();
+function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600)}
+function gameCard(game){return `<article class="game-card" data-category="${game.category}" data-title="${game.title}"><div class="game-cover ${game.cover}"><span class="cover-tag">${game.category.toUpperCase()}</span><button class="favorite ${savedGames.has(game.title)?"saved":""}" data-favorite="${game.title}" aria-label="Save ${game.title}">${savedGames.has(game.title)?"♥":"♡"}</button></div><div class="game-info"><div><h3>${game.title}</h3><p>${game.category} <span>·</span> ${game.genre}</p></div><span class="game-rating">★ ${game.rating}</span></div><button class="play-link" data-game="${game.title}">View game <span>↗</span></button></article>`}
+function renderGames(list=games,target="#gameGrid"){const grid=$(target);if(!grid)return;grid.innerHTML=list.length?list.map(gameCard).join(""):'<div class="empty-state">No games match that search yet. Try another category.</div>'}
+function setView(view){const home=view==="home";$("#homeView").classList.toggle("hidden",!home);$("#secondaryView").classList.toggle("hidden",home);$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("#pageCrumb").textContent=navLabels[view]||"Home";if(!home){$("#secondaryTitle").innerHTML=(navLabels[view]||"Explore")+"<span>.</span>";$("#secondaryDescription").textContent=descriptions[view]||"Explore the HD universe.";renderSecondary(view)}$("#sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
+function renderSecondary(view){const content=$("#secondaryContent");if(view==="discover"){content.innerHTML='<div class="filter-row" id="secondaryFilters"><button class="filter-chip selected" data-category="All">All games</button><button class="filter-chip" data-category="Action">Action</button><button class="filter-chip" data-category="Puzzle">Puzzle</button><button class="filter-chip" data-category="Arcade">Arcade</button><button class="filter-chip" data-category="Strategy">Strategy</button></div><div class="game-grid secondary-game-grid" id="secondaryGameGrid"></div>';renderGames(games,"#secondaryGameGrid");return}if(view==="library"){const list=games.filter(g=>savedGames.has(g.title));content.innerHTML=list.length?'<div class="game-grid secondary-game-grid" id="secondaryGameGrid"></div>':'<div class="empty-panel"><div class="empty-icon">♡</div><h2>Your library is waiting</h2><p>Save games with the heart icon and they will show up here, ready for your next session.</p><button class="primary-btn" data-view="discover">Find games <span>↗</span></button></div>';if(list.length)renderGames(list,"#secondaryGameGrid");return}
+const panels={
+community:["♧","The community is taking shape.","Player profiles, friends, groups and chat are part of the HD vision. Community features will open as the platform develops."],
+tournaments:["♜","Compete on your terms.","Tournament brackets, leaderboards and competitive events are planned for a later rollout."],
+profile:["◉","Your player profile is coming.","Sign-in, player identity, achievements and game statistics will be introduced as account features go live."],
+developers:["⌘","Build something players will love.","HD will welcome approved developers to submit browser games, manage listings and reach a growing player community."],
+premium:["♛","Play more with HD Premium.","Monthly and yearly membership options are planned. Pricing and benefits will be announced before subscriptions launch."]
+};
+const p=panels[view]||panels.community;content.innerHTML=`<div class="empty-panel"><div class="empty-icon">${p[0]}</div><h2>${p[1]}</h2><p>${p[2]}</p><button class="outline-btn" data-view="home">Back to home <span>→</span></button></div>`
+}
+document.addEventListener("click",e=>{
+ const view=e.target.closest("[data-view]");if(view){setView(view.dataset.view);return}
+ const category=e.target.closest("[data-category]");if(category){activeCategory=category.dataset.category;const parent=category.parentElement;parent.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("selected",b===category));const target=parent.id==="secondaryFilters"?"#secondaryGameGrid":"#gameGrid";renderGames(games.filter(g=>activeCategory==="All"||g.category===activeCategory),target);return}
+ const fav=e.target.closest("[data-favorite]");if(fav){const name=fav.dataset.favorite;if(savedGames.has(name))savedGames.delete(name);else savedGames.add(name);fav.classList.toggle("saved",savedGames.has(name));fav.textContent=savedGames.has(name)?"♥":"♡";toast(savedGames.has(name)?"Added to your library":"Removed from your library");return}
+ const play=e.target.closest("[data-game]");if(play){toast(play.dataset.game+" is a preview listing. Playable games are coming soon.");return}
+ const scroll=e.target.closest("[data-scroll]");if(scroll){$("#"+scroll.dataset.scroll).scrollIntoView({behavior:"smooth"});return}
+});
+$("#searchInput").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();const found=games.filter(g=>(g.title+" "+g.category+" "+g.genre).toLowerCase().includes(q));if(q){setView("discover");renderGames(found,"#secondaryGameGrid")}else renderGames(games)});
+$("#signInBtn").addEventListener("click",()=>toast("Player accounts are coming in a later release."));
+$("#mobileMenu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#searchInput").focus()}if(e.key==="Escape")$("#sidebar").classList.remove("open")});
