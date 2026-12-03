@@ -36,10 +36,33 @@ document.addEventListener("click",e=>{
  const view=e.target.closest("[data-view]");if(view){setView(view.dataset.view);return}
  const category=e.target.closest("[data-category]");if(category){activeCategory=category.dataset.category;const parent=category.parentElement;parent.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("selected",b===category));const target=parent.id==="secondaryFilters"?"#secondaryGameGrid":"#gameGrid";renderGames(games.filter(g=>activeCategory==="All"||g.category===activeCategory),target);return}
  const fav=e.target.closest("[data-favorite]");if(fav){const name=fav.dataset.favorite;if(savedGames.has(name))savedGames.delete(name);else savedGames.add(name);fav.classList.toggle("saved",savedGames.has(name));fav.textContent=savedGames.has(name)?"♥":"♡";toast(savedGames.has(name)?"Added to your library":"Removed from your library");return}
- const play=e.target.closest("[data-game]");if(play){toast(play.dataset.game+" is a preview listing. Playable games are coming soon.");return}
+ const play=e.target.closest("[data-game]");if(play){openArcade(play.dataset.game);return}
  const scroll=e.target.closest("[data-scroll]");if(scroll){$("#"+scroll.dataset.scroll).scrollIntoView({behavior:"smooth"});return}
 });
 $("#searchInput").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();const found=games.filter(g=>(g.title+" "+g.category+" "+g.genre).toLowerCase().includes(q));if(q){setView("discover");renderGames(found,"#secondaryGameGrid")}else renderGames(games)});
 $("#signInBtn").addEventListener("click",()=>toast("Player accounts are coming in a later release."));
 $("#mobileMenu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#searchInput").focus()}if(e.key==="Escape")$("#sidebar").classList.remove("open")});
+
+function openArcade(name){
+  let modal=$("#arcadeModal");
+  if(!modal){
+    modal=document.createElement("div");modal.id="arcadeModal";modal.className="arcade-overlay";
+    modal.innerHTML='<div class="arcade-window"><button class="arcade-close" aria-label="Close game">×</button><div class="eyebrow">HD ARCADE · MINI GAME</div><h2 id="arcadeName"></h2><p class="arcade-instructions">Move your pointer or tap the glowing orb. Score as many hits as you can in 20 seconds.</p><div class="arcade-hud"><span>TIME <b id="arcadeTime">20</b>s</span><span>SCORE <b id="arcadeScore">0</b></span></div><div class="arcade-stage" id="arcadeStage"><button class="arcade-target" id="arcadeTarget" aria-label="Hit target">✦</button><div class="arcade-start" id="arcadeStart"><span>✦</span><b>Ready when you are?</b><button class="primary-btn" id="arcadeGo">Start game</button></div></div><p class="demo-note">Original HD mini-game prototype · No account required</p></div></div>';
+    document.body.append(modal);
+    modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest(".arcade-close"))closeArcade()});
+  }
+  $("#arcadeName").textContent=name+" · Star Catch";
+  modal.classList.add("visible");
+  const start=$("#arcadeStart"),target=$("#arcadeTarget"),stage=$("#arcadeStage");
+  let score=0,time=20,timer=null;
+  const scoreEl=$("#arcadeScore"),timeEl=$("#arcadeTime");
+  function finish(){clearInterval(timer);timer=null;start.innerHTML='<span>✧</span><b>Time is up!</b><p>You scored '+score+' points.</p><button class="primary-btn" id="arcadeAgain">Play again</button>';start.classList.remove("hidden");target.classList.add("hidden");$("#arcadeAgain").onclick=begin}
+  function begin(){score=0;time=20;scoreEl.textContent=score;timeEl.textContent=time;start.classList.add("hidden");target.classList.remove("hidden");move();timer=setInterval(()=>{time--;timeEl.textContent=time;if(time<=0)finish()},1000)}
+  function move(){const maxX=Math.max(0,stage.clientWidth-58),maxY=Math.max(0,stage.clientHeight-58);target.style.left=(Math.random()*maxX)+"px";target.style.top=(Math.random()*maxY)+"px"}
+  target.onclick=()=>{if(!timer)return;score++;scoreEl.textContent=score;move()};
+  $("#arcadeGo").onclick=begin;
+  modal._stop=()=>clearInterval(timer);
+  modal._begin=begin;
+}
+function closeArcade(){const modal=$("#arcadeModal");if(!modal)return;if(modal._stop)modal._stop();modal.classList.remove("visible")}
