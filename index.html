@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="HD is your home for discovering browser games, meeting players and entering the next level.">
+  <title>HD — Enter the Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="HD home"><span class="brand-mark">H<span>D</span></span><span class="brand-name">HD<span class="brand-dot">.</span></span></a>
+      <div class="side-label">MENU</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-item" data-view="discover"><span class="nav-icon">◈</span>Discover</button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span>My library</button>
+        <button class="nav-item" data-view="community"><span class="nav-icon">♧</span>Community</button>
+        <button class="nav-item" data-view="tournaments"><span class="nav-icon">♜</span>Tournaments</button>
+      </nav>
+      <div class="side-label library-label">YOUR SPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span>Player profile</button>
+        <button class="nav-item" data-view="developers"><span class="nav-icon">⌘</span>For developers</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="premium-card"><div class="premium-crown">♛</div><strong>Level up your game</strong><p>Get more with HD Premium.</p><button data-view="premium">Explore Premium <span>↗</span></button></div>
+        <div class="profile-mini"><div class="avatar">G</div><div><strong>Guest player</strong><span>Free account</span></div><button class="more-btn" aria-label="Profile options">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>PLAY</span><b>/</b><strong id="pageCrumb">Home</strong></div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search games..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <button class="icon-button notification" aria-label="Notifications">♧<i></i></button>
+          <button class="sign-in" id="signInBtn">Sign in <span>↗</span></button>
+        </div>
+      </header>
+
+      <section class="page-view" id="homeView">
+        <section class="hero">
+          <div class="hero-grid"></div><div class="hero-orb"></div>
+          <div class="hero-content">
+            <div class="eyebrow"><span class="live-dot"></span> YOUR NEXT ADVENTURE STARTS HERE</div>
+            <h1>ENTER THE GAME.<br><span>OWN THE EXPERIENCE.</span></h1>
+            <p>Discover games, challenge your limits and find your people. Your world of play starts on HD.</p>
+            <div class="hero-actions"><button class="primary-btn" data-scroll="featured">Explore games <span>↗</span></button><button class="text-btn" data-view="discover">Discover HD <span>→</span></button></div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core"><span>H</span><b>D</b></div><div class="art-chip chip-top">PLAY YOUR WAY</div><div class="art-chip chip-bottom">NO LIMITS<span>✦</span></div></div>
+          <div class="hero-foot"><span><b>01</b> / 03</span><div class="hero-progress"><i></i></div><span>BUILT FOR PLAYERS</span></div>
+        </section>
+
+        <section class="stats-strip">
+          <div><span class="stat-icon">◈</span><p><strong>Discover</strong><small>Find your next favourite</small></p></div>
+          <div><span class="stat-icon">♧</span><p><strong>Connect</strong><small>Play with your people</small></p></div>
+          <div><span class="stat-icon">♜</span><p><strong>Compete</strong><small>Make every move count</small></p></div>
+          <div><span class="stat-icon">✧</span><p><strong>Create</strong><small>Bring games to HD</small></p></div>
+        </section>
+
+        <section class="content-section" id="featured">
+          <div class="section-heading"><div><div class="eyebrow muted">PICK YOUR NEXT PLAY</div><h2>Featured games<span class="heading-period">.</span></h2></div><button class="view-all" data-view="discover">View all games <span>→</span></button></div>
+          <div class="filter-row" id="categoryFilters"><button class="filter-chip selected" data-category="All">All games</button><button class="filter-chip" data-category="Action">Action</button><button class="filter-chip" data-category="Puzzle">Puzzle</button><button class="filter-chip" data-category="Arcade">Arcade</button><button class="filter-chip" data-category="Strategy">Strategy</button></div>
+          <div class="game-grid" id="gameGrid">
+            <article class="game-card" data-category="Action" data-title="Neon Velocity"><div class="game-cover cover-neon"><span class="cover-tag">FEATURED</span><div class="neon-road"></div><div class="cover-word">NV<span>///</span></div><button class="favorite" aria-label="Add Neon Velocity to library">♡</button></div><div class="game-info"><div><h3>Neon Velocity</h3><p>Action <span>·</span> Racing</p></div><span class="game-rating">★ 4.9</span></div><button class="play-link" data-game="Neon Velocity">View game <span>↗</span></button></article>
+            <article class="game-card" data-category="Puzzle" data-title="Prism Protocol"><div class="game-cover cover-prism"><span class="cover-tag">BRAIN TEASER</span><div class="prism-shape"></div><div class="prism-shape second"></div><button class="favorite" aria-label="Add Prism Protocol to library">♡</button></div><div class="game-info"><div><h3>Prism Protocol</h3><p>Puzzle <span>·</span> Logic</p></div><span class="game-rating">★ 4.8</span></div><button class="play-link" data-game="Prism Protocol">View game <span>↗</span></button></article>
+            <article class="game-card" data-category="Arcade" data-title="Orbit Breaker"><div class="game-cover cover-orbit"><span class="cover-tag">ARCADE</span><div class="orbit planet"></div><div class="orbit orbit-line"></div><div class="orbit moon"></div><button class="favorite" aria-label="Add Orbit Breaker to library">♡</button></div><div class="game-info"><div><h3>Orbit Breaker</h3><p>Arcade <span>·</span> Space</p></div><span class="game-rating">★ 4.7</span></div><button class="play-link" data-game="Orbit Breaker">View game <span>↗</span></button></article>
+            <article class="game-card" data-category="Strategy" data-title="Kingdom Tactics"><div class="game-cover cover-kingdom"><span class="cover-tag">STRATEGY</span><div class="castle">♜</div><div class="castle-glow"></div><button class="favorite" aria-label="Add Kingdom Tactics to library">♡</button></div><div class="game-info"><div><h3>Kingdom Tactics</h3><p>Strategy <span>·</span> Tactical</p></div><span class="game-rating">★ 4.9</span></div><button class="play-link" data-game="Kingdom Tactics">View game <span>↗</span></button></article>
+          </div>
+          <p class="demo-note">Game concepts shown as preview listings. Playable titles will appear as they are approved and published on HD.</p>
+        </section>
+
+        <section class="lower-grid">
+          <div class="community-banner"><div class="banner-glow"></div><div class="eyebrow">MORE THAN A GAME</div><h2>Your people.<br>Your kind of play.</h2><p>Find players, build your squad and make your mark together.</p><button class="primary-btn small" data-view="community">Explore community <span>↗</span></button><div class="community-symbol">♧</div></div>
+          <div class="developer-banner"><div class="eyebrow muted">MADE SOMETHING GREAT?</div><h2>Bring your game<br>to <span>HD.</span></h2><p>We're building a home for independent game creators.</p><button class="outline-btn" data-view="developers">Meet the developer hub <span>→</span></button><div class="dev-symbol">⌘</div></div>
+        </section>
+        <footer class="footer"><a class="footer-brand" href="#">HD<span>.</span></a><span>Built for the love of play.</span><span>© 2026 HD Platform</span></footer>
+      </section>
+
+      <section class="page-view secondary-view hidden" id="secondaryView">
+        <div class="secondary-hero"><div class="eyebrow muted">THE HD UNIVERSE</div><h1 id="secondaryTitle">Discover<span>.</span></h1><p id="secondaryDescription">Find your next favourite game.</p></div>
+        <div id="secondaryContent"></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
